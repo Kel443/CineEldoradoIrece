@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="CINE ELDORADO em Irecê-BA — Compre seu ingresso online para os melhores filmes em cartaz.">
+    <title>CINE ELDORADO | Irecê-BA</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- HEADER / NAVBAR -->
+    <header class="header" id="header">
+        <div class="header-inner">
+            <a href="#" class="logo">
+                <span class="logo-icon">🎬</span>
+                <span class="logo-text">CINE <span class="logo-accent">ELDORADO</span></span>
+            </a>
+            <button class="hamburger" id="hamburger" aria-label="Abrir menu">
+                <span></span><span></span><span></span>
+            </button>
+            <nav class="nav" id="nav">
+                <ul class="menu">
+                    <li><a href="#inicio">Início</a></li>
+                    <li><a href="#filmes">Filmes</a></li>
+                    <li><a href="#footer">Sobre</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero" id="inicio">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <p class="hero-tag">🎥 Agora em cartaz</p>
+            <h1 class="hero-title">Os melhores filmes<br>estão aqui.</h1>
+            <p class="hero-subtitle">Compre seu ingresso com facilidade e viva a experiência do cinema em Irecê-BA.</p>
+            <a href="#filmes" class="hero-btn">Ver filmes em cartaz</a>
+        </div>
+        <div class="scroll-indicator">
+            <span></span>
+        </div>
+    </section>
+
+    <!-- FILMES EM CARTAZ -->
+    <section class="filmes-section" id="filmes">
+        <div class="section-header">
+            <p class="section-tag">🍿 Em cartaz</p>
+            <h2 class="section-title">Filmes em Cartaz</h2>
+            <p class="section-subtitle">Escolha o seu favorito e garanta seu lugar!</p>
+        </div>
+
+        <div class="cards-grid">
+
+            <!-- Card 1 -->
+            <article class="card" id="card-homem-aranha">
+                <div class="card-img-wrap">
+                    <img class="card-img" src="img/Homem Aranha.jpg" alt="Pôster do filme Homem Aranha: Através do Multiverso">
+                    <div class="card-badge">Em Cartaz</div>
+                </div>
+                <div class="card-body">
+                    <h3 class="card-title">Homem Aranha</h3>
+                    <p class="card-subtitle">Através do Multiverso</p>
+                    <div class="card-info">
+                        <span class="card-tag">Ação</span>
+                        <span class="card-tag">Aventura</span>
+                        <span class="card-tag">Animação</span>
+                    </div>
+                    <button
+                        class="btn-ingresso"
+                        id="btn-homem-aranha"
+                        onclick="window.open('https://www.ingresso.com/filme/homem-aranha-atraves-do-multiverso', '_blank')">
+                        <span class="btn-icon">🎟️</span> Comprar Ingresso
+                    </button>
+                </div>
+            </article>
+
+            <!-- Card 2 -->
+            <article class="card" id="card-odisseia">
+                <div class="card-img-wrap">
+                    <img class="card-img" src="img/A Odisseia.jpg" alt="Pôster do filme A Odisseia">
+                    <div class="card-badge">Em Cartaz</div>
+                </div>
+                <div class="card-body">
+                    <h3 class="card-title">A Odisseia</h3>
+                    <p class="card-subtitle">Uma jornada épica e atemporal</p>
+                    <div class="card-info">
+                        <span class="card-tag">Drama</span>
+                        <span class="card-tag">Épico</span>
+                        <span class="card-tag">Clássico</span>
+                    </div>
+                    <button
+                        class="btn-ingresso"
+                        id="btn-odisseia"
+                        onclick="window.open('https://www.ingresso.com/filme/a-odisseia', '_blank')">
+                        <span class="btn-icon">🎟️</span> Comprar Ingresso
+                    </button>
+                </div>
+            </article>
+
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer" id="footer">
+        <div class="footer-inner">
+            <div class="footer-logo">
+                <span class="logo-icon">🎬</span>
+                <span class="logo-text">CINE <span class="logo-accent">ELDORADO</span></span>
+            </div>
+            <p class="footer-location">📍 Irecê — Bahia, Brasil</p>
+            <a href="https://www.instagram.com/cineeldorado/?hl=en" target="_blank" class="footer-link" id="link-instagram">
+                Visitar Instagram ↗
+            </a>
+            <p class="footer-copy">© 2024 CINE ELDORADO. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Hamburger menu toggle
+        const hamburger = document.getElementById('hamburger');
+        const nav = document.getElementById('nav');
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('open');
+            nav.classList.toggle('open');
+        });
+
+        // Fechar menu ao clicar em link
+        document.querySelectorAll('.nav a').forEach(link => {
+            link.addEventListener('click', () => {
+                hamburger.classList.remove('open');
+                nav.classList.remove('open');
+            });
+        });
+
+        // Header scroll effect
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('header');
+            header.classList.toggle('scrolled', window.scrollY > 50);
+        });
+
+        // Animação das cards ao aparecer
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.15 });
+
+        document.querySelectorAll('.card').forEach(card => observer.observe(card));
+    </script>
+</body>
+</html>
