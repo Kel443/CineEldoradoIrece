@@ -260,37 +260,6 @@ body {
     box-shadow: var(--shadow-red);
 }
 
-/* Scroll indicator */
-.scroll-indicator {
-    position: absolute;
-    bottom: 32px;
-    left: 50%;
-    transform: translateX(-50%);
-    z-index: 2;
-}
-
-.scroll-indicator span {
-    display: block;
-    width: 28px;
-    height: 44px;
-    border: 2px solid rgba(255,255,255,0.35);
-    border-radius: 999px;
-    position: relative;
-}
-
-.scroll-indicator span::before {
-    content: '';
-    position: absolute;
-    top: 6px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 5px;
-    height: 5px;
-    background: var(--branco);
-    border-radius: 50%;
-    animation: scrollBounce 1.6s infinite;
-}
-
 /* =========================================
    SEÇÃO FILMES
    ========================================= */
